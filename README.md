@@ -1,4 +1,4 @@
-# Investigating web events and file changes with Wazuh
+# SOC Home Lab | Threat Detection, Investigation & Incident Response
 
 I used a four-VM UTM lab to answer two questions. What would a failure-only alert miss after five unsuccessful logins? How could I verify that a changed Windows file had returned to its original contents?
 
