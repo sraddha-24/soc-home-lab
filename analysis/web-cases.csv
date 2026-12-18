@@ -1,0 +1,16 @@
+source_utc,dashboard_dubai_ms,agent,dataset,code,event_id,source_ip,actor,action,outcome,http_reply,evidence,match_basis
+2026-12-18T10:15:31.396028Z,2026-12-18T14:15:35.069+04:00,WEB01,soclab,A01,8af6323997-1,10.77.0.40,guest,access-denied,failure,403,observed,receipt + time match
+2026-12-18T10:25:56.632365Z,2026-12-18T14:26:05.571+04:00,WEB01,soclab,A07,22e76778cc-1,10.77.0.40,trainee,login,failure,200,synthetic,Discover event ID
+2026-12-18T10:25:56.632496Z,2026-12-18T14:26:05.571+04:00,WEB01,soclab,A07,22e76778cc-2,10.77.0.40,trainee,login,failure,200,synthetic,Discover event ID
+2026-12-18T10:25:56.632503Z,2026-12-18T14:26:05.571+04:00,WEB01,soclab,A07,22e76778cc-3,10.77.0.40,trainee,login,failure,200,synthetic,Discover event ID
+2026-12-18T10:25:56.632506Z,2026-12-18T14:26:05.571+04:00,WEB01,soclab,A07,22e76778cc-4,10.77.0.40,trainee,login,failure,200,synthetic,Discover event ID
+2026-12-18T10:25:56.632508Z,2026-12-18T14:26:05.571+04:00,WEB01,soclab,A07,22e76778cc-5,10.77.0.40,trainee,login,failure,200,synthetic,Discover event ID
+2026-12-18T10:25:56.632591Z,2026-12-18T14:26:05.571+04:00,WEB01,soclab,A07,22e76778cc-6,10.77.0.40,trainee,login,success,200,synthetic,Discover event ID
+2026-12-18T13:11:29.201613Z,2026-12-18T17:01:03.238+04:00,WEB01,soclab,A02,cb699c0052-1,10.77.0.40,guest,debug-setting,failure,200,synthetic,expanded finding ID
+2026-12-18T13:18:20.300732Z,2026-12-18T17:07:53.693+04:00,WEB01,soclab,A03,bc8ffb14b2-1,10.77.0.40,guest,untrusted-dependency,failure,200,synthetic,expanded finding ID
+2026-12-18T13:24:03.812674Z,2026-12-18T17:13:33.891+04:00,WEB01,soclab,A04,5aa2a08de7-1,10.77.0.40,guest,transport-rejected,failure,200,synthetic,expanded finding ID
+2026-12-18T13:28:02.145866Z,2026-12-18T17:17:34.154+04:00,WEB01,soclab,A05,def84ee2b2-1,10.77.0.40,guest,input-blocked,failure,200,synthetic,expanded finding ID
+2026-12-18T13:31:44.676804Z,2026-12-18T17:21:14.338+04:00,WEB01,soclab,A06,496aa43864-1,10.77.0.40,guest,approval-missing,failure,200,synthetic,expanded finding ID
+2026-12-18T13:35:08.422323Z,2026-12-18T17:24:34.436+04:00,WEB01,soclab,A08,9bb59073dd-1,10.77.0.40,guest,integrity-mismatch,failure,200,synthetic,expanded finding ID
+2026-12-18T13:39:14.008934Z,2026-12-18T17:28:44.565+04:00,WEB01,soclab,A09,c4203d5379-1,10.77.0.40,guest,heartbeat-gap,failure,200,synthetic,expanded finding ID
+2026-12-18T13:45:28.926906Z,2026-12-18T17:34:54.828+04:00,WEB01,soclab,A10,68672457f0-1,10.77.0.40,guest,handler-error,failure,200,synthetic,expanded finding ID

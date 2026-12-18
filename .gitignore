@@ -1,0 +1,47 @@
+# Keep personal working files and raw evidence outside the published collection.
+.DS_Store
+private/
+raw/
+*.log
+*.jsonl
+*.evtx
+*.pcap
+*.pcapng
+
+# Local virtual machines, disk images and backups
+*.utm/
+*.iso
+*.qcow2
+*.vhdx
+*.vmdk
+*.bak
+*.zip
+
+# Credentials and local configuration
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.p12
+client.keys
+authd.pass
+ossec.conf
+wazuh-passwords*
+wazuh-install-files*
+
+# Only the fixed, synthetic unit-test data is versioned.
+!/lab/examples/events.jsonl
+__pycache__/
+*.pyc
+.venv/
+*.cer
+*.p8
+*.keystore
+*.jks
+*.db
+*.kdbx
+*.ovpn
+*.tar
+*.tar.gz
+Thumbs.db

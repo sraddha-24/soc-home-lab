@@ -1,0 +1,28 @@
+name: decoder/soclab-web/0
+enabled: true
+metadata:
+  title: SOC lab web events
+  author: SOC Lab
+  description: Map the fixed training schema to Wazuh fields. The original holds mode, evidence and run.
+  date: "2026-12-17T00:00:00Z"
+  modified: "2026-12-17T00:00:00Z"
+  references:
+    - https://documentation.wazuh.com/current/user-manual/data-analysis/decoders.html
+  documentation: ""
+  supports: []
+parents:
+  - decoder/core-wazuh-message/0
+check:
+  - _tmp_json.lab_source: 'string_eq("soclabv1")'
+normalize:
+  - map:
+      - event.kind: "event"
+      - event.category: "array_append(web)"
+      - event.dataset: "soclab"
+      - event.code: "$_tmp_json.lab_case"
+      - event.action: "$_tmp_json.action"
+      - event.outcome: "$_tmp_json.result"
+      - event.id: "$_tmp_json.uid"
+      - source.ip: "$_tmp_json.client"
+      - user.name: "$_tmp_json.actor"
+      - message: "$_tmp_json.summary"

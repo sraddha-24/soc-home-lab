@@ -1,0 +1,1 @@
+{"lab_source":"soclabv1","utc":"2026-12-17T08:28:15.870164Z","run":"b01c1f4a87","seq":1,"uid":"b01c1f4a87-1","mode":"replay","evidence":"synthetic","client":"10.77.0.40","lab_case":"A01","actor":"guest","action":"access-denied","result":"failure","summary":"A guest requested the staff page. Access denied and no staff content returned.","http_reply":null}

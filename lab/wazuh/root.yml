@@ -1,0 +1,15 @@
+name: decoder/core-wazuh-message/0
+enabled: true
+metadata:
+  title: Home lab JSON entry point
+  author: SOC Lab
+  description: Read single-line JSON for the isolated training space.
+  date: "2026-12-17T00:00:00Z"
+  modified: "2026-12-17T00:00:00Z"
+  references:
+    - https://documentation.wazuh.com/current/user-manual/data-analysis/decoders.html
+  documentation: ""
+  supports: []
+normalize:
+  - map:
+      - _tmp_json: "parse_json($event.original)"

@@ -1,0 +1,2 @@
+<!-- WIN01. Add this single element inside the EXISTING syscheck section. -->
+<directories realtime="yes">C:\SOC-Lab</directories>

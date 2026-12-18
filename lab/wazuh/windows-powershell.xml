@@ -1,0 +1,7 @@
+<!-- WIN01. Add this block directly inside ossec_config, outside syscheck.
+     If this channel is already collected, inspect the existing filter instead. -->
+<localfile>
+  <location>Microsoft-Windows-PowerShell/Operational</location>
+  <log_format>eventchannel</log_format>
+  <query>Event[System/EventID = 4104]</query>
+</localfile>

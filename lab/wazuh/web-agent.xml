@@ -1,0 +1,5 @@
+<!-- WEB01. Add this block ONCE inside an existing ossec_config element. -->
+<localfile>
+  <location>/var/log/soclab/events.jsonl</location>
+  <log_format>json</log_format>
+</localfile>

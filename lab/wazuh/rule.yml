@@ -1,0 +1,21 @@
+id: bcf2b2fa-a529-4820-9cab-aca53c23c9c4
+enabled: true
+status: experimental
+level: low
+logsource:
+  product: soclab-web
+metadata:
+  title: SOC lab control failure
+  author: SOC Lab
+  description: Review the practice event and distinguish an observed denial from synthetic evidence.
+  references:
+    - https://owasp.org/Top10/2025/
+  documentation: ""
+  supports: []
+falsepositives:
+  - Normal access denials in the practice application
+detection:
+  selection:
+    event.dataset: soclab
+    event.outcome: failure
+  condition: selection
