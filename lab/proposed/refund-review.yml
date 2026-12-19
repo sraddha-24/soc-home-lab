@@ -1,0 +1,21 @@
+id: af61ec3b-2628-4076-befa-3b27c5d504bf
+enabled: true
+status: experimental
+level: medium
+logsource:
+  product: soclab-web
+metadata:
+  title: Refund approval check failed in the SOC lab
+  author: SOC Lab
+  description: The application reported a missing second approval. Check the refund record and approval trail before assessing impact.
+  references:
+    - https://owasp.org/Top10/2025/
+falsepositives:
+  - Approved exception or training simulation
+detection:
+  selection:
+    event.dataset: soclab
+    event.code: A06
+    event.action: approval-missing
+    event.outcome: failure
+  condition: selection

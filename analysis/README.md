@@ -45,4 +45,8 @@ The reader supports one named selection with literal string equality on known fi
 
 The checker also groups login attempts by agent, source, account and run, compares clocks and recalculates the hashes from the dummy strings. The [training fixtures](../lab/README.md) form a separate dataset.
 
+## Additional offline checks
+
+Run `python3 -B analysis/login_review.py` for an independent sequence review across the file. The analysis test command above also runs the two [proposed detection checks](../docs/detection-review.md). They are separate from the 18 December findings.
+
 [Project](../README.md) · [Case index](../docs/owasp-2025/README.md)
