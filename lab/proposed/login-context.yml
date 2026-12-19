@@ -1,0 +1,20 @@
+id: 58a68e09-63d3-468e-ac8e-0ed32ec1c213
+enabled: true
+status: experimental
+level: informational
+logsource:
+  product: soclab-web
+metadata:
+  title: Successful SOC lab login for sequence review
+  author: SOC Lab
+  description: Include successful lab logins for comparison with earlier failures. An individual success has no incident verdict.
+  references:
+    - https://documentation.wazuh.com/current/user-manual/data-analysis/detection-workflow.html
+falsepositives:
+  - Expected sign-ins during a training exercise
+detection:
+  selection:
+    event.dataset: soclab
+    event.action: login
+    event.outcome: success
+  condition: selection
