@@ -2,13 +2,7 @@
 
 I used separate Windows and web sessions to stay within the memory available on a 16 GB Mac. The Wazuh dashboard runs on SOC01. I access it through a local port forward on the Mac.
 
-```mermaid
-flowchart TD
-    M["Mac · UTM"] -->|"Local SSH and HTTPS forwards"| S["SOC01 · Wazuh manager"]
-    W["WEB01 · Ubuntu"] -->|"Agent · TCP 1517"| S
-    P["WIN01 · Windows 11"] -->|"Agent · TCP 1517"| S
-    K["KALI01 · Test client"] -.->|"HTTP exercise · TCP 8080"| W
-```
+![KALI01 sends HTTP requests to WEB01 on TCP 8080. WEB01 and WIN01 send events to SOC01 on TCP 1517. The Mac uses local port forwarding to reach the Wazuh dashboard.](images/soc-lab-architecture.png)
 
 | Machine | Lab address | Role |
 | --- | --- | --- |

@@ -17,13 +17,7 @@ A01 was an observed denial. A02 through A10 generated fictional security scenari
 
 ## Lab architecture
 
-```mermaid
-flowchart TD
-    K["KALI01 · Lab client"] -->|"HTTP · TCP 8080"| W["WEB01 · Ubuntu"]
-    W -->|"Agent · TCP 1517"| S["SOC01 · Wazuh 5"]
-    P["WIN01 · Windows 11"] -->|"Agent · TCP 1517"| S
-    M["Mac · UTM host"] -->|"Local dashboard tunnel"| S
-```
+![KALI01 sends HTTP requests to WEB01 on TCP 8080. WEB01 and WIN01 send events to SOC01 on TCP 1517. The Mac uses local port forwarding to reach the Wazuh dashboard.](docs/images/soc-lab-architecture.png)
 
 I ran the web and Windows exercises in separate sessions on a 16 GB Apple silicon Mac. [Network layout, firewall checks and troubleshooting](docs/environment.md) document the setup and a corrected interface mapping.
 
