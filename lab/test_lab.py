@@ -64,6 +64,37 @@ class TestKit(unittest.TestCase):
                 lab.append_rows(path,rows)
                 self.assertEqual(lab.report(path),(6,5,0))
 
+    def report_rows(self, rows):
+        with TemporaryDirectory() as folder, redirect_stdout(io.StringIO()):
+            path = Path(folder) / "review.jsonl"
+            lab.append_rows(path, rows)
+            return lab.report(path)
+
+    def test_replayed_failure_cannot_create_a_sequence(self):
+        events = lab.events("A07", lab.KALI, "replay")
+        four = events[:4]
+        success = events[-1]
+        self.assertEqual(self.report_rows(four + [four[-1], success]), (5, 4, 0))
+        self.assertEqual(self.report_rows(events + events), (6, 5, 1))
+
+    def test_conflicting_uid_is_reported(self):
+        event = lab.events("A07", lab.KALI, "replay")[0]
+        conflict = dict(event, result="success")
+        with self.assertRaisesRegex(ValueError, "Bad row 2.*conflicting.*row 1"):
+            self.report_rows([event, conflict])
+
+    def test_invalid_uid_is_reported(self):
+        event = lab.events("A07", lab.KALI, "replay")[0]
+        for uid in (None, "  ", 123):
+            with self.subTest(uid=uid), self.assertRaisesRegex(ValueError, "Bad row 1.*uid"):
+                self.report_rows([dict(event, uid=uid)])
+
+    def test_exact_sixty_second_window(self):
+        events = lab.events("A07", lab.KALI, "replay")
+        start = datetime.fromisoformat(events[0]["utc"].replace("Z", "+00:00"))
+        events[-1]["utc"] = (start + timedelta(seconds=60)).isoformat()
+        self.assertEqual(self.report_rows(events), (6, 5, 1))
+
     def test_fixtures(self):
         with redirect_stdout(io.StringIO()):
             self.assertEqual(lab.report(lab.EXAMPLE),(16,14,1))

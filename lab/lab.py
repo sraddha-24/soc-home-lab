@@ -80,6 +80,8 @@ def report(path):
     counts = Counter()
     source = Counter()
     matched = 0
+    seen = {}
+    duplicates = 0
     with path.open(encoding="utf-8") as stream:
         for number, line in enumerate(stream, 1):
             if not line.strip():
@@ -88,6 +90,17 @@ def report(path):
                 e = json.loads(line)
                 if e.get("lab_source") != "soclabv1":
                     continue
+                # A repeated log line is one event. A conflicting copy needs review.
+                uid = e.get("uid")
+                if not isinstance(uid, str) or not uid.strip():
+                    raise ValueError("missing or invalid uid")
+                if uid in seen:
+                    first_number, first_event = seen[uid]
+                    if first_event != e:
+                        raise ValueError(f"conflicting uid {uid!r} first seen on row {first_number}")
+                    duplicates += 1
+                    continue
+                seen[uid] = (number, e)
                 dt = datetime.fromisoformat(e["utc"].replace("Z", "+00:00"))
                 key = (e["client"], e["actor"], e["run"])
                 code = e["lab_case"]
@@ -100,6 +113,8 @@ def report(path):
             except (ValueError, TypeError, KeyError, AttributeError) as problem:
                 raise ValueError(f"Bad row {number} in {path}: {problem}") from problem
     print("Records", sum(counts.values()), " |  training rule candidates", matched)
+    if duplicates:
+        print("Duplicate records skipped", duplicates)
     print("By case", "  ".join(f"{k}={v}" for k, v in sorted(counts.items())))
     for key, value in sorted(source.items()):
         print("Mode", *key, value)
