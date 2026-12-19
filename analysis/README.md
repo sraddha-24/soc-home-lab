@@ -28,14 +28,21 @@ The [T1543 review](../docs/WEB01-T1543.md) records the Linux event fields and th
 
 [ledger.csv](ledger.csv) gives the three states of `C:\SOC-Lab\ledger.txt`. Source times are the file modification times visible in Wazuh, to the second. The two findings have dashboard times recorded to the second. There is no separate dashboard finding for initial creation in the review. The content column is the dummy test value without its Windows CRLF line ending.
 
-## Run offline
+## Verify the evidence offline
 
-From the repository root, use Python 3.9 or newer.
+Use a development machine with Python 3.9 or newer. Install PyYAML in a virtual environment before disconnecting. The checks themselves make no network requests. From the project root on macOS or Linux, run the following.
 
 ```bash
-python3 analysis/check_evidence.py
+python3 -m venv .venv
+.venv/bin/python -m pip install -r analysis/requirements.txt
+.venv/bin/python -B analysis/check_evidence.py
+.venv/bin/python -B -m unittest discover -s analysis -v
 ```
 
-The script checks the 15 rows against the two selection fields in [the rule](../lab/wazuh/rule.yml), groups login attempts by agent, source, account and run, compares clocks, and recalculates the hashes from the dummy strings. It reproduces the arithmetic on the transcripts. Only the Wazuh evidence can establish which findings the detector produced. The [lab fixtures](../lab/README.md) are a separate synthetic dataset.
+The [checker](check_evidence.py) loads [the actual baseline YAML](../lab/wazuh/rule.yml) through [a small reader](rule_checks.py). It compares the exact set of matching event IDs with the expected set for this transcript. The sole expected exclusion is the final A07 success, `22e76778cc-6`. Reversing the outcome selection should produce a failed check with one match instead of 14. Swapping a success and a failure also fails, even when the count stays at 14.
+
+The reader supports one named selection with literal string equality on known fields. All fields must match. It rejects unsupported conditions and modifiers. These offline checks use the normalized values transcribed in the CSV. They cannot verify decoder execution, scheduling or the findings emitted by a live Wazuh installation.
+
+The checker also groups login attempts by agent, source, account and run, compares clocks and recalculates the hashes from the dummy strings. The [training fixtures](../lab/README.md) form a separate dataset.
 
 [Project](../README.md) · [Case index](../docs/owasp-2025/README.md)

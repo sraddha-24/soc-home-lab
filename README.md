@@ -23,10 +23,13 @@ I ran the web and Windows exercises in separate sessions on a 16 GB Apple silico
 
 ## Repeat the checks
 
-From the project root, use Python 3.9 or newer. The first command checks the transcribed case data. The second tests the training application, including duplicate events and the 60-second login window, with temporary files and loopback networking.
+On macOS or Linux, run these commands from the repository root with Python 3.9 or newer. The first two commands set up PyYAML. The remaining checks use local data and loopback networking.
 
 ```bash
-python3 analysis/check_evidence.py
+python3 -m venv .venv
+.venv/bin/python -m pip install -r analysis/requirements.txt
+.venv/bin/python -B analysis/check_evidence.py
+.venv/bin/python -B -m unittest discover -s analysis -v
 (cd lab && python3 -B -m unittest -v)
 ```
 

@@ -5,6 +5,8 @@ from datetime import datetime, timedelta
 from hashlib import sha256
 from pathlib import Path
 
+from rule_checks import BASE_RULE, verify_ids
+
 HERE = Path(__file__).resolve().parent
 
 
@@ -51,13 +53,15 @@ def main():
     check(len(web) == len({r["event_id"] for r in web}), "Repeated event ID")
     expected = {f"A{i:02}": 6 if i == 7 else 1 for i in range(1, 11)}
     check(Counter(r["code"] for r in web) == expected, "Unexpected exercise mix")
-    candidates = [r for r in web if r["dataset"] == "soclab" and r["outcome"] == "failure"]
-    check(len(candidates) == 14, "Expected 14 matches for the lab rule")
+    # The captured A07 success is the sole exception in this particular transcript.
+    expected_ids = {r["event_id"] for r in web} - {"22e76778cc-6"}
+    check(len(expected_ids) == 14, "Missing the captured A07 success")
+    candidates = verify_ids(BASE_RULE, web, expected_ids)
     for r in web:
         live_denial = r["code"] == "A01"
         expected_pair = ("403", "observed") if live_denial else ("200", "synthetic")
         check((r["http_reply"], r["evidence"]) == expected_pair, r["event_id"])
-    print(f"Web: {len(expected)} cases, {len(web)} records, {len(candidates)} expected rule matches")
+    print(f"Web: {len(expected)} cases, {len(web)} records, {len(candidates)} expected rule matches from rule.yml")
     hits = sequences(web)
     check(len(hits) == 1, "Expected one login sequence")
     key, count, elapsed = hits[0]
