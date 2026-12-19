@@ -1,6 +1,6 @@
 # Reproducing the lab checks
 
-These files are the fixed training application, unit tests, and configuration examples from the companion SOC Home Lab UTM kit. The test data is synthetic. It is separate from the [18 December observations](../analysis/README.md).
+The training application, initial tests and configuration examples came from the companion SOC Home Lab UTM kit. This version adds duplicate handling and regression tests to the offline report. The test data is synthetic. It is separate from the [18 December observations](../analysis/README.md).
 
 ## Local checks
 
@@ -12,9 +12,22 @@ python3 -B -m unittest -v
 python3 -B lab.py report examples/events.jsonl
 ```
 
-The four tests check the fixed application routes on loopback, the application containment decision, the login correlation boundaries and the included fixtures. The browser test uses a temporary local server and file. No Wazuh connection is needed.
+The tests check the fixed application routes on loopback, the application containment decision, the login correlation boundaries and the included fixtures. The browser test uses a temporary local server and file. No Wazuh connection is needed.
 
 The sample has **16 synthetic records**, including a baseline. It produces **14 rule candidates** and **one login sequence**. The separate investigation transcript contains 15 records because it excludes the baseline. The synthetic sample uses a different date and different run IDs.
+
+## Replayed records and conflicting IDs
+
+The reporter counts each unique `uid` once per file. When the full parsed record repeats, it skips the copy and prints a duplicate count. If two records have the same ID but different fields, it reports both line numbers and stops for review. Source files stay unchanged. The in-memory ID table is intended for small lab logs.
+
+| Test input for one account and run | Unique failures | Sequences |
+| --- | ---: | ---: |
+| Four failures, a repeated copy of the fourth, then success | 4 | 0 |
+| Five failures, then success at exactly 60 seconds | 5 | 1 |
+| Five failures, then success at 61 seconds | 5 | 0 |
+| Two copies of the same complete six-event run | 5 | 1 |
+
+The report applies this logic locally. Any copy of the original script already running on WEB01 is separate from this repository.
 
 ## How the lab rule works
 

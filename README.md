@@ -23,7 +23,7 @@ I ran the web and Windows exercises in separate sessions on a 16 GB Apple silico
 
 ## Repeat the checks
 
-From the project root, use Python 3.9 or newer. The first command checks the transcribed case data. The second runs four independent tests against the supplied training kit with temporary files and loopback networking.
+From the project root, use Python 3.9 or newer. The first command checks the transcribed case data. The second tests the training application, including duplicate events and the 60-second login window, with temporary files and loopback networking.
 
 ```bash
 python3 analysis/check_evidence.py
